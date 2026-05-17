@@ -1,0 +1,82 @@
+"""
+Author: Karen Tang
+Date: 05/17/2026
+FileName: numerical_integration.py
+Purpose: Math makes me sad
+"""
+
+def numerical_integration(f, lower_bound, upper_bound, sub_divisions):
+    """
+    Calculate the Left Riemann Sum approximation.
+    
+    Returns: [total_area, x_points, y_points, rectangles]
+    """
+    # Step 1: Calculate the width of each rectangle
+    delta_x = (upper_bound - lower_bound) / sub_divisions
+    
+    # Step 2: Create list of left endpoints (x_points)
+    x_points = []
+    for i in range(sub_divisions):
+        x = lower_bound + i * delta_x
+        x_points.append(round(x, 5))  # rounding for neatness
+    
+    # Step 3: Calculate y-values by evaluating f at each x_point
+    y_points = []
+    for x in x_points:
+        y_points.append(round(f(x), 5))  # rounding for neatness
+    
+    # Step 4: Calculate area of each rectangle (width × height)
+    rectangles = []
+    for y in y_points:
+        rectangles.append(round(delta_x * y, 5))
+    
+    # Step 5: Sum all rectangle areas to get total approximation
+    total_area = round(sum(rectangles), 5)
+    
+    # Step 6: Return all data as a list
+    return [total_area, x_points, y_points, rectangles]
+
+
+# ============================================================
+# TESTING CODE (Do not modify below)
+# ============================================================
+
+def test_with_known_function():
+    # Quick test with f(x) = x**2, a=0, b=2, n=10
+    f = lambda x: x**2
+    result = numerical_integration(f, 0, 2, 10)
+    print("TEST WITH f(x)=x**2, a=0, b=2, n=10")
+    print(f"x_points: {result[1]}")
+    print(f"y_points: {result[2]}")
+    print(f"Rectangle areas: {result[3]}")
+    print(f"Approximate area: {result[0]}")
+    print("-"*50)
+
+
+if __name__ == "__main__":
+    # Run the test first
+    test_with_known_function()
+    
+    # Then get user input for custom function
+    print("="*50)
+    print("CUSTOM FUNCTION INTEGRATION")
+    print("="*50)
+    
+    formula = input("Please insert formula (use x, e.g., x**2): ")
+    lower_bound = float(input("Enter lower bound a: "))
+    upper_bound = float(input("Enter upper bound b: "))
+    sub_divisions = int(input("Enter sub divisions n: "))
+    
+    # Create function from user input
+    user_function = lambda x: eval(formula)
+    
+    # Calculate approximation
+    result = numerical_integration(user_function, lower_bound, upper_bound, sub_divisions)
+    
+    # Display results
+    print("\n" + "-"*50)
+    print(f"x_points: {result[1]}")
+    print(f"y_points: {result[2]}")
+    print(f"Rectangle areas: {result[3]}")
+    print(f"\nApproximate area: {result[0]}")
+    print("-"*50)

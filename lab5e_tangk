@@ -1,0 +1,70 @@
+"""
+Author: Karen Tang
+Date: 05/17/2026
+FileName: Lab 5e
+Purpose: Typhoon Tracker
+"""
+
+# GPI grid (0-100)
+gpi_grid = [
+    [15, 18, 22, 25, 28, 30, 32, 28, 24, 20],  # 0°N
+    [18, 22, 28, 32, 35, 38, 40, 36, 30, 25],  # 3.3°N
+    [22, 28, 35, 40, 45, 48, 50, 45, 38, 32],  # 6.7°N
+    [28, 35, 42, 48, 55, 58, 60, 55, 45, 38],  # 10°N
+    [32, 40, 48, 55, 65, 68, 70, 65, 55, 45],  # 13.3°N (Guam row!)
+    [35, 45, 55, 62, 72, 78, 80, 75, 65, 55],  # 16.7°N
+    [38, 48, 58, 68, 78, 85, 88, 85, 75, 62],  # 20°N
+    [35, 45, 55, 65, 75, 80, 82, 80, 70, 58],  # 23.3°N
+    [30, 38, 48, 58, 68, 72, 75, 72, 62, 52],  # 26.7°N
+    [25, 32, 40, 48, 55, 58, 60, 58, 50, 42]   # 30°N
+]
+
+# Longitude labels (for printing)
+longitudes = [124, 131, 137, 144, 151, 157, 164, 171, 177, 180]  # °E
+
+# Function to get color from GPI
+def gpi_color(gpi_num):
+    if 0 <= gpi_num <= 20:
+        return "🔵"
+    elif 21 <= gpi_num <= 40:
+        return "🟢"
+    elif 41 <= gpi_num <= 50:
+        return "🟡"
+    elif 51 <= gpi_num <= 60:
+        return "🟠"
+    elif 61 <= gpi_num <= 70:
+        return "🟤"
+    elif 71 <= gpi_num <= 80:
+        return "🔴"
+    elif 81 <= gpi_num <= 90:
+        return "🟣"
+    elif 91 <= gpi_num <= 100:
+        return "⚫"
+    else:
+        return "❓"  # for safety if out of range
+
+# Create a 2D list of colors
+color_grid = []
+for row in gpi_grid:
+    temp_row = []
+    for gpi in row:
+        temp_row.append(gpi_color(gpi))
+    color_grid.append(temp_row)
+
+# Mark Guam's location (row 5, column 4 -> index 4,3)
+color_grid[4][3] = "🏝️"
+
+# Print the grid with longitude headers
+header = "      "  # offset for row labels
+for lon in longitudes:
+    header += f"{lon:>5}E"
+print(header)
+
+# Latitude labels for printing
+latitudes = ["0N", "3.3N", "6.7N", "10N", "13.3N", "16.7N", "20N", "23.3N", "26.7N", "30N"]
+
+for i, row in enumerate(color_grid):
+    row_str = f"{latitudes[i]:>6}  "
+    for color in row:
+        row_str += f" {color}  "
+    print(row_str)

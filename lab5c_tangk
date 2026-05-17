@@ -1,0 +1,66 @@
+"""
+Author: Karen Tang
+Date: 05/17/2026
+FileName: level_manager(player)
+Purpose: Level manager
+"""
+
+
+def level_manager(player):
+    # Extract player's info
+    level = player["level"]
+    current_exp = player["current_exp"]
+    
+    # Calculate EXP needed for next level
+    exp_to_next = int(100 * (1.3 ** (level - 1)))
+    
+    # Check if player can level up
+    if current_exp >= exp_to_next:
+        # Subtract EXP used for level up
+        current_exp -= exp_to_next
+        player["current_exp"] = current_exp
+        
+        # Increase level
+        player["level"] = level + 1
+        print(f"Level up! You are now level {player['level']}!")
+        
+        # Show current attributes
+        print("Current attributes:")
+        print(f"STR={player['attributes'][0]}, INT={player['attributes'][1]}, DEX={player['attributes'][2]}, "
+              f"VIT={player['attributes'][3]}, CON={player['attributes'][4]}, CHR={player['attributes'][5]}")
+        
+        # Ask user which attribute to increase
+        choice = input("Which attribute would you like to increase? (STR/INT/DEX/VIT/CON/CHR): ").upper()
+        
+        # Map attribute names to indices
+        if choice == "STR":
+            player["attributes"][0] += 1
+        elif choice == "INT":
+            player["attributes"][1] += 1
+        elif choice == "DEX":
+            player["attributes"][2] += 1
+        elif choice == "VIT":
+            player["attributes"][3] += 1
+        elif choice == "CON":
+            player["attributes"][4] += 1
+        elif choice == "CHR":
+            player["attributes"][5] += 1
+        else:
+            print("Invalid choice! No attribute increased.")
+            return
+        
+        # Show updated attribute
+        print(f"{choice} increased to {player['attributes'][['STR','INT','DEX','VIT','CON','CHR'].index(choice)]}!")
+    else:
+        print("Not enough EXP to level up yet.")
+
+# Example player
+player = {"class" : "Warrior", 
+          "level" : 20,
+          "current_exp" : 1374,
+          "health" : 520,
+          "attributes" : [10, 4, 2, 9, 6, 7], # STR, INT, DEX, VIT, CON, CHR
+          "inventory" : [["apple", 10], ["health potion", 3], ["key", 1], ["stick", 1]]}
+
+# Test the function
+level_manager(player)

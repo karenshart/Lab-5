@@ -1,0 +1,71 @@
+"""
+Author: Karen Tang
+Date: 05/17/2026
+FileName: mood_generator.py
+Purpose: Play song based on chosen mood
+"""
+
+
+import random
+
+# Dictionary of moods and songs
+mood_to_songs = {
+    "happy": [
+        "APT. - ROSÉ & Bruno Mars",
+        "Espresso - Sabrina Carpenter",
+        "Good Days - SZA",
+        "Levitating - Dua Lipa",
+        "Can't Stop the Feeling - Justin Timberlake"
+    ],
+    "chill": [
+        "Sunflower - Rex Orange County",
+        "Coffee - Beabadoobee",
+        "Slow Dancing in the Dark - Joji",
+        "Lost - Frank Ocean",
+        "Location - Khalid"
+    ],
+    "angry": [
+        "Break Stuff - Limp Bizkit",
+        "You Oughta Know - Alanis Morissette",
+        "Killing in the Name - Rage Against the Machine",
+        "Bulls on Parade - Rage Against the Machine",
+        "Duality - Slipknot"
+    ],
+    "sad": [
+        "Someone Like You - Adele",
+        "When We Were Young - Adele",
+        "Back to December - Taylor Swift",
+        "Liability - Lorde",
+        "All I Want - Kodaline"
+    ],
+    "focus": [
+        "Weightless - Marconi Union",
+        "Clair de Lune - Debussy",
+        "Experience - Ludovico Einaudi",
+        "Time - Hans Zimmer",
+        "Spiegel im Spiegel - Arvo Pärt"
+    ],
+    "island vibe": [
+        "Island in the Sun - Weezer",
+        "Rude - MAGIC!",
+        "Three Little Birds - Bob Marley",
+        "Cheerleader - OMI",
+        "Banana Pancakes - Jack Johnson"
+    ]
+}
+
+print("Hi! Let's find the perfect playlist for you.")
+print("Available moods are: happy, chill, angry, sad, focus, island vibe")
+
+# Ask for the user's mood
+mood = input("What is your current mood? ").lower()
+
+# Check if the mood exists in our dictionary
+if mood in mood_to_songs:
+    # Pick 3 random songs
+    songs = random.sample(mood_to_songs[mood], 3)
+    print("\nHere are 3 songs for you:")
+    for song in songs:
+        print("- " + song)
+else:
+    print("Sorry, that mood is not recognized. Please try again with one of the listed moods.")

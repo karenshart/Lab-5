@@ -1,0 +1,44 @@
+"""
+Author: Karen Tang
+Date: 05/17/2026
+FileName: destroy_pyramid.py
+Purpose: Destroys rows of previously built pyramid
+"""
+
+
+print("Hello user, let's create a pyramid!")
+
+# Ask for pyramid height
+rows = int(input("How many rows will this pyramid have (blocks tall): "))
+
+# Step 1: Build the full pyramid as a list of strings
+pyramid = []
+for i in range(1, rows + 1):
+    spaces = rows - i
+    bricks = i
+    row = " " * spaces + "🧱" * bricks
+    pyramid.append(row)
+
+# Print the full pyramid
+for row in pyramid:
+    print(row)
+print("Great pyramid!")
+
+# Step 2: Ask user which rows to remove
+rows_to_remove_input = input("Which rows do you want to destroy? (enter numbers separated by commas): ")
+
+# Convert input string to a list of integers
+# e.g. "3,6,10" -> [3,6,10]
+rows_to_remove = [int(x) for x in rows_to_remove_input.split(",")]
+
+# Step 3: Remove the rows from the pyramid
+# Important: Remove from the end to avoid messing up the indices
+for r in sorted(rows_to_remove, reverse=True):
+    if 1 <= r <= len(pyramid):
+        pyramid.pop(r - 1)  # -1 because list indices start at 0
+
+# Step 4: Print the modified pyramid
+print("\nHere is your modified pyramid:")
+for row in pyramid:
+    print(row)
+print("It...uhm... looks great!")
